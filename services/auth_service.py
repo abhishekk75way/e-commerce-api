@@ -14,7 +14,8 @@ class AuthService:
 
         user = User(
             email=email,
-            password_hash=hash_password(password)
+            password_hash=hash_password(password),
+            role="user"
         )
         return self.user_repo.create(session, user)
 
@@ -24,7 +25,7 @@ class AuthService:
             raise ValueError("Invalid credentials")
 
         token = create_access_token(
-            {"sub": str(user.id)},
+            {"sub": str(user.id), "role": user.role},
             ACCESS_TOKEN_EXPIRE_MINUTES
         )
         return token

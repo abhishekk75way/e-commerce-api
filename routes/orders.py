@@ -3,7 +3,7 @@ from sqlmodel import Session
 
 from db.db import get_session
 from services.order_service import OrderService
-from core.dependencies import get_current_user_id
+from core.dependencies import get_current_user_id, admin_required
 from models.order import OrderStatus
 
 router = APIRouter(prefix="/orders", tags=["Orders"])
@@ -42,24 +42,23 @@ def cancel_order(
 def ship_order(
     order_id: int,
     session: Session = Depends(get_session),
-    user_id: int = Depends(get_current_user_id),
+    _ = Depends(admin_required),
 ):
-    return OrderService().update_status(
+    return OrderService().admin_update_status(
         session,
         order_id,
-        user_id,
         OrderStatus.shipped,
     )
+
 
 @router.patch("/{order_id}/deliver")
 def deliver_order(
     order_id: int,
     session: Session = Depends(get_session),
-    user_id: int = Depends(get_current_user_id),
+    _ = Depends(admin_required),
 ):
-    return OrderService().update_status(
+    return OrderService().admin_update_status(
         session,
         order_id,
-        user_id,
         OrderStatus.delivered,
     )

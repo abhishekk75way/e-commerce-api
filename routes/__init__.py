@@ -4,3 +4,4 @@ from .orders import router as orders_router
 from .products import router as products_router
 from .checkout import router as checkout_router
 from .payment import router as payment_router
+from .admin import router as admin_router

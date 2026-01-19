@@ -4,7 +4,7 @@ A professional, high-performance E-Commerce RESTful API built with **FastAPI**, 
 
 ## Features
 
-- **User Authentication**: Secure signup and login with JWT (JSON Web Tokens) and bcrypt password hashing.
+- **User Authentication**: Secure signup and login with JWT tokens (RBAC).
 - **Product Management**: Create, read, update, and delete products.
 - **Shopping Cart**: Add items, update quantities, and view cart contents.
 - **Order Processing**: Place orders and track their status.

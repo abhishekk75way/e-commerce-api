@@ -4,6 +4,7 @@ from schemas.product import ProductCreate, ProductResponse
 from services.product_service import ProductService
 from db.db import get_session
 from typing import Optional
+from core.dependencies import admin_required
 
 router = APIRouter(prefix="/products", tags=["Products"])
 service = ProductService()
@@ -11,7 +12,8 @@ service = ProductService()
 @router.post("/", response_model=ProductResponse)
 def create_product(
     product: ProductCreate,
-    session: Session = Depends(get_session)
+    session: Session = Depends(get_session),
+    _ = Depends(admin_required)
 ):
     return service.create(session, product)
 
