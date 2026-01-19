@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from db.db import create_db_and_tables
 from routes import auth_router, products_router, cart_router, orders_router, checkout_router, payment_router, admin_router
 
-app = FastAPI(title="E-Commerce API")
+app = FastAPI(title="E-Commerce API", version="1.0.1", description="E-Commerce API Documentation", docs_url="/docs", redoc_url="/redoc", openapi_url="/openapi.json")
 
 @app.on_event("startup")
 def startup():

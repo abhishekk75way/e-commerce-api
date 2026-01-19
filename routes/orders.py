@@ -31,7 +31,7 @@ def cancel_order(
     session: Session = Depends(get_session),
     user_id: int = Depends(get_current_user_id),
 ):
-    return OrderService().update_order_status(
+    return OrderService().update_status(
         session=session,
         user_id=user_id,
         order_id=order_id,
